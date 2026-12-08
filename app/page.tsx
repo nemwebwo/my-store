@@ -1,4 +1,4 @@
-import { ProductCard } from "@/components/product-card";
+import { ProductCard } from "@/app/components/product-card";
 import { mockProducts } from "@/lib/mock-products";
 
 export default function HomePage() {

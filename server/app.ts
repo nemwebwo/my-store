@@ -1,5 +1,17 @@
 import { Elysia } from "elysia";
+import { productRoutes } from "./products";
 
-// API ทั้งหมดของร้านอยู่ใน instance นี้ตัวเดียว
-// prefix ต้องตรงกับโฟลเดอร์ app/api/ ที่ Next ส่ง request เข้ามา
-export const app = new Elysia({ prefix: "/api" }).get("/health", () => ({ ok: true }));
+// API for the store is contained in this single instance
+// The prefix must match the app/api/ routes used by Next.js
+export const app = new Elysia({ prefix: "/api" })
+  .get("/health", () => ({
+    ok: true,
+    message: "Server is running",
+    name: "my-store",
+  }))
+  .get("/home", () => ({
+    ok: true,
+    message: "Welcome to my-store",
+    name: "my-store",
+  }))
+  .use(productRoutes);
